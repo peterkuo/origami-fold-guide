@@ -81,3 +81,11 @@ node tools/stability-smoke.mjs origami-fold-guide
 ## 已知限制與下一步
 1. **待 GH 發布員**：單線排隊執行 `gh repo create`、推送 `main`、啟用 Pages、線上驗收與投遞 `directory-queue`（建議公開清單一句介紹草稿：繁中「免廣告離線摺紙圖解，內建經典作品與互動山谷線展開圖」／英文「Ad-free offline step-by-step origami guides with interactive crease patterns」）。
 2. 轉正前（移除 `Beta` 標記前）：補齊其餘 16 語系完整步驟文案、依實摺回饋微調圖解角度，並執行 5 角色黑盒假人驗貨（Persona QA）。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T17:32:35.147Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/origami-fold-guide（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/origami-fold-guide/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs origami-fold-guide --sync --queue` 投遞至 `webApps` 待合批收錄。
