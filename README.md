@@ -2,11 +2,16 @@
 
 Ad-free, offline-ready step-by-step classic origami diagrams paired with interactive 2D crease patterns (mountain and valley folds). Opens straight into the traditional Paper Crane with zero sign-up, zero ads, and zero external CDN requests.
 
-Live site (pending initial GH Publisher release): [https://peterkuo.github.io/origami-fold-guide/](https://peterkuo.github.io/webApps/)
+Live site: [https://peterkuo.github.io/origami-fold-guide/](https://peterkuo.github.io/origami-fold-guide/)
 
 ## Features
 
-- **6 Classic Models**: Paper Crane (12 steps), Paper Boat (8 steps), Samurai Helmet (7 steps), Paper Airplane (7 steps), Fortune Teller (8 steps), and Jumping Frog (10 steps).
+- **24 Curated Classic Models (4 Categories × 6)**:
+  - **Animals**: Paper Crane, Jumping Frog, Butterfly, Little Fox, Penguin, Whale.
+  - **Flowers & Decor**: Paper Heart, Tulip, Traditional Lily, Four-Point Star, Paper Crown, Bow Tie.
+  - **Everyday & Practical**: Samurai Helmet, Masu Box, Paper Cup, Mini Envelope, Corner Bookmark, Chopstick Rest.
+  - **Transport & Play**: Paper Boat, Paper Airplane, Fortune Teller, Sailboat, Waterbomb Balloon, Pinwheel.
+- **Model Catalog & Filtering**: Open **All models** to browse all 24 models in a card grid with category tabs, difficulty filters (★–★★★), step counts, sheet ratios, and completion checkmarks.
 - **2D Step Diagrams**: Crisp geometric SVG paper facets with Yoshizawa–Randlett arrows (valley folds, mountain folds, fold-and-unfold guides, flip & reverse-fold badges) and 5 calm washi paper color palettes.
 - **Interactive 2D Crease Pattern (CP)**:
   - Live sync with the current step (`Up to step` / `This step` / `Full pattern`).
@@ -31,11 +36,11 @@ For iPhone and iPad, use Safari’s Share menu → **Add to Home Screen**. For A
 
 ## Languages
 
-`v001 · Beta` includes full bilingual English (`en`) and Traditional Chinese (`zh-TW`) step-by-step instructions, plus localized UI chrome and directory names across all 18 languages (`Automatic` follows your browser’s primary language or falls back to English).
+`v002 · Beta` includes full bilingual English (`en`) and Traditional Chinese (`zh-TW`) step-by-step instructions across all 24 models, plus localized UI chrome, model names, and directory names across all 18 languages (`Automatic` follows your browser’s primary language or falls back to English).
 
 ## Version history
 
-Open **Help (?)** and expand **Version history** while online to inspect or download earlier archived releases (none yet for `v001 · Beta`).
+Open **Help (?)** and expand **Version history** while online to inspect or download earlier archived releases.
 
 ## Development
 
@@ -54,7 +59,7 @@ Open [the local preview](http://127.0.0.1:4173/). All 18 localized directory nam
 
 - All folding diagrams and crease patterns are clean 2D vector abstractions (not a 3D physics simulator).
 - Progress and settings remain strictly on your device; nothing is uploaded.
-- Current `v001 · Beta` step instructions are complete in English and Traditional Chinese; remaining 16 locales fall back to English step instructions until the post-Beta release.
+- Current `v002 · Beta` step instructions are complete in English and Traditional Chinese; remaining 16 locales fall back to English step instructions until the post-Beta release.
 
 ## Author and license
 

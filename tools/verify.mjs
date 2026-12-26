@@ -354,13 +354,19 @@ test('no duplicate ids in index.html and valid origami models & crease patterns'
 
   const ctx = {};
   runInNewContext(read('models.js') + '\nthis.models = ORIGAMI_MODELS; this.palettes = PAPER_PALETTES;', ctx);
-  assert.equal(ctx.models.length, 6);
+  assert.equal(ctx.models.length, 24);
   assert.ok(ctx.palettes.length >= 4);
   const seenModelIds = new Set();
+  const catCounts = { animals: 0, decor: 0, everyday: 0, play: 0 };
   for (const m of ctx.models) {
     assert.ok(!seenModelIds.has(m.id), 'Duplicate model id: ' + m.id);
     seenModelIds.add(m.id);
+    assert.ok(Object.hasOwn(catCounts, m.category), m.id + ' invalid category ' + m.category);
+    catCounts[m.category]++;
     assert.ok(m.name.en?.trim() && m.name['zh-TW']?.trim(), m.id + ' bilingual name');
+    for (const lang of Object.keys(messages)) {
+      assert.ok(m.name[lang]?.trim(), m.id + ' missing locale name ' + lang);
+    }
     assert.ok(m.steps.length >= 6, m.id + ' steps');
     assert.ok(m.cp.w > 0 && m.cp.h > 0 && m.cp.segments.length >= 6, m.id + ' cp');
     for (const [i, st] of m.steps.entries()) {
@@ -376,4 +382,5 @@ test('no duplicate ids in index.html and valid origami models & crease patterns'
       assert.ok(seg.note?.en?.trim() && seg.note?.['zh-TW']?.trim(), m.id + ' seg note');
     }
   }
+  assert.deepEqual(catCounts, { animals: 6, decor: 6, everyday: 6, play: 6 });
 });

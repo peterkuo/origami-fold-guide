@@ -58,8 +58,20 @@
       </div>
     </header>
 
-    <nav class="model-strip" aria-label="Models">
-      <div id="modelList" class="model-list" role="tablist"></div>
+    <nav class="model-bar" aria-label="Models">
+      <button id="catalogBtn" type="button" class="catalog-trigger" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span class="catalog-trigger-label" data-text="catalogBtn">All models</span>
+        <span id="catalogCount" class="catalog-count" dir="ltr">0/24</span>
+      </button>
+      <div class="model-strip">
+        <div id="modelList" class="model-list" role="tablist"></div>
+      </div>
     </nav>
 
     <div class="mobile-tabs" role="tablist">
@@ -233,6 +245,21 @@
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>
     </footer>
+  </dialog>
+
+  <dialog id="catalogDialog" class="catalog-dialog" aria-labelledby="catalogTitle">
+    <form method="dialog" class="dialog-head">
+      <div class="catalog-head-title">
+        <h2 id="catalogTitle" data-text="catalogTitle">Model catalog</h2>
+        <span id="catalogSummary" class="chip chip-soft" dir="ltr">0 / 24</span>
+      </div>
+      <button id="catalogClose" aria-label="Close">×</button>
+    </form>
+    <div class="catalog-filters">
+      <div id="catFilterBar" class="cat-pills" role="group" aria-label="Category"></div>
+      <div id="diffFilterBar" class="diff-pills" role="group" aria-label="Difficulty"></div>
+    </div>
+    <div id="catalogGrid" class="catalog-grid"></div>
   </dialog>
   <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 </body>

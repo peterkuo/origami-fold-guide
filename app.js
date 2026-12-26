@@ -16,8 +16,11 @@ const STATE_KEY = 'origami-fold-guide.state';
 
 const language = el('language');
 const dialog = document.querySelector('dialog');
+const catalogDialog = el('catalogDialog');
 const toast = el('toast');
 let toastTimer = 0;
+let catalogCategory = 'all';
+let catalogDiff = 0;
 
 function showToast(message, durationMs = 1800) {
   if (!toast) return;
@@ -237,17 +240,152 @@ function renderModelList() {
       btn.append(chk);
     }
 
-    btn.onclick = () => {
-      stopPlay();
-      state.modelId = m.id;
-      selectedSegIndex = -1;
-      cpZoom = 1;
-      saveState();
-      renderAll();
-    };
+    btn.onclick = () => selectModel(m.id);
     frag.append(btn);
   }
   host.replaceChildren(frag);
+  updateCatalogCounters();
+}
+
+function selectModel(modelId) {
+  stopPlay();
+  state.modelId = modelId;
+  selectedSegIndex = -1;
+  cpZoom = 1;
+  saveState();
+  renderAll();
+  const activeChip = el('modelList')?.querySelector('[data-model-id="' + modelId + '"]');
+  if (activeChip && typeof activeChip.scrollIntoView === 'function') {
+    activeChip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+}
+
+function updateCatalogCounters() {
+  const doneCount = state.completed.length;
+  const totalCount = ORIGAMI_MODELS.length;
+  const countNode = el('catalogCount');
+  if (countNode) countNode.textContent = doneCount + '/' + totalCount;
+  const sumNode = el('catalogSummary');
+  if (sumNode) sumNode.textContent = doneCount + ' / ' + totalCount;
+}
+
+function renderCatalog() {
+  const catHost = el('catFilterBar');
+  const diffHost = el('diffFilterBar');
+  const gridHost = el('catalogGrid');
+  if (!catHost || !diffHost || !gridHost) return;
+  updateCatalogCounters();
+
+  const categories = [
+    { id: 'all', key: 'catAll' },
+    { id: 'animals', key: 'catAnimals' },
+    { id: 'decor', key: 'catDecor' },
+    { id: 'everyday', key: 'catEveryday' },
+    { id: 'play', key: 'catPlay' }
+  ];
+  const catFrag = document.createDocumentFragment();
+  for (const c of categories) {
+    const count = c.id === 'all' ? ORIGAMI_MODELS.length : ORIGAMI_MODELS.filter(m => m.category === c.id).length;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cat-pill';
+    btn.setAttribute('aria-pressed', String(catalogCategory === c.id));
+    btn.textContent = t(c.key) + ' (' + count + ')';
+    btn.onclick = () => {
+      catalogCategory = c.id;
+      renderCatalog();
+    };
+    catFrag.append(btn);
+  }
+  catHost.replaceChildren(catFrag);
+
+  const diffs = [
+    { val: 0, label: t('diffAll') },
+    { val: 1, label: '★' },
+    { val: 2, label: '★★' },
+    { val: 3, label: '★★★' }
+  ];
+  const diffFrag = document.createDocumentFragment();
+  for (const d of diffs) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cat-pill';
+    btn.setAttribute('aria-pressed', String(catalogDiff === d.val));
+    btn.textContent = d.label;
+    btn.onclick = () => {
+      catalogDiff = d.val;
+      renderCatalog();
+    };
+    diffFrag.append(btn);
+  }
+  diffHost.replaceChildren(diffFrag);
+
+  const pal = activePalette();
+  const filtered = ORIGAMI_MODELS.filter(m =>
+    (catalogCategory === 'all' || m.category === catalogCategory) &&
+    (catalogDiff === 0 || m.difficulty === catalogDiff)
+  );
+  const gridFrag = document.createDocumentFragment();
+  for (const m of filtered) {
+    const isSelected = m.id === state.modelId;
+    const isDone = state.completed.includes(m.id);
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'catalog-card';
+    if (isSelected) card.setAttribute('aria-current', 'true');
+
+    const top = document.createElement('div');
+    top.className = 'catalog-card-top';
+    const iconSvg = svgEl('svg', { viewBox: '0 0 100 100', class: 'card-icon', 'aria-hidden': 'true' });
+    for (const f of m.icon) {
+      const fill = f.shade === 'dark' ? pal.frontDark : f.shade === 'mid' ? pal.frontLight : pal.front;
+      iconSvg.append(svgEl('polygon', {
+        points: f.pts.map(p => p.join(',')).join(' '),
+        fill,
+        stroke: 'rgba(38,49,42,0.22)',
+        'stroke-width': 2
+      }));
+    }
+    top.append(iconSvg);
+
+    if (isDone) {
+      const chk = svgEl('svg', { viewBox: '0 0 24 24', class: 'done-check', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' });
+      chk.append(svgEl('polyline', { points: '20 6 9 17 4 12' }));
+      top.append(chk);
+    } else {
+      const dots = document.createElement('span');
+      dots.className = 'diff-dots';
+      dots.setAttribute('aria-hidden', 'true');
+      for (let i = 1; i <= 3; i++) {
+        const dot = document.createElement('i');
+        if (i <= m.difficulty) dot.className = 'on';
+        dots.append(dot);
+      }
+      top.append(dots);
+    }
+    card.append(top);
+
+    const name = document.createElement('span');
+    name.className = 'catalog-card-name';
+    name.textContent = locText(m.name);
+    card.append(name);
+
+    const meta = document.createElement('div');
+    meta.className = 'catalog-card-meta';
+    const stepsEl = document.createElement('span');
+    stepsEl.textContent = m.steps.length + ' ' + t('stepsUnit');
+    const ratioEl = document.createElement('span');
+    ratioEl.textContent = m.paper.ratio;
+    meta.append(stepsEl, ratioEl);
+    card.append(meta);
+
+    card.onclick = () => {
+      selectModel(m.id);
+      if (catalogDialog?.open) catalogDialog.close();
+    };
+    gridFrag.append(card);
+  }
+  gridHost.replaceChildren(gridFrag);
 }
 
 // Render paper color swatch buttons.
@@ -630,6 +768,7 @@ function translate() {
   el('language').setAttribute('aria-label', words.language);
   el('help').setAttribute('aria-label', words.help);
   el('close').setAttribute('aria-label', words.close);
+  if (el('catalogClose')) el('catalogClose').setAttribute('aria-label', words.close);
   el('cpZoomIn').setAttribute('aria-label', words.cpZoomIn);
   el('cpZoomOut').setAttribute('aria-label', words.cpZoomOut);
   el('cpZoomReset').setAttribute('aria-label', words.cpZoomFit);
@@ -653,6 +792,7 @@ function renderAll() {
   renderStepDiagram();
   renderCreasePattern();
   renderStepper();
+  if (catalogDialog?.open) renderCatalog();
 }
 
 // Export standalone printable SVG Crease Pattern.
@@ -746,6 +886,10 @@ el('help').onclick = () => {
   el('resetProgressBtn').classList.remove('armed');
   el('resetProgressBtn').textContent = t('resetProgress');
   dialog.showModal();
+};
+el('catalogBtn').onclick = () => {
+  renderCatalog();
+  catalogDialog.showModal();
 };
 el('shareBtn').onclick = shareCurrentLink;
 
@@ -842,7 +986,7 @@ el('resetProgressBtn').onclick = () => {
 
 // Keyboard shortcuts.
 document.addEventListener('keydown', e => {
-  if (dialog.open) return;
+  if (dialog.open || catalogDialog?.open) return;
   const tag = e.target?.tagName;
   if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;

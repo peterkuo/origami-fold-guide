@@ -91,7 +91,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "All models",
+    "catalogTitle": "Model catalog",
+    "catAll": "All",
+    "catAnimals": "Animals",
+    "catDecor": "Flowers & Decor",
+    "catEveryday": "Everyday",
+    "catPlay": "Transport & Play",
+    "diffAll": "All levels",
+    "stepsUnit": "steps"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -183,7 +192,16 @@ const messages = {
     "jsonInvalid": "無法讀取此備份檔案。",
     "progressReset": "已清除所有進度",
     "shortcutsTitle": "鍵盤快捷鍵",
-    "shortcutsDesc": "← / → 切換步驟 · Space 自動播放 · M / V 篩選山線或谷線 · R 回到第 1 步 · Ctrl+S / ⌘S 下載離線版 HTML。"
+    "shortcutsDesc": "← / → 切換步驟 · Space 自動播放 · M / V 篩選山線或谷線 · R 回到第 1 步 · Ctrl+S / ⌘S 下載離線版 HTML。",
+    "catalogBtn": "全部作品",
+    "catalogTitle": "作品目錄",
+    "catAll": "全部",
+    "catAnimals": "動物",
+    "catDecor": "花卉裝飾",
+    "catEveryday": "生活實用",
+    "catPlay": "交通玩具",
+    "diffAll": "全部難度",
+    "stepsUnit": "步"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -275,7 +293,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "全部作品",
+    "catalogTitle": "作品目录",
+    "catAll": "全部",
+    "catAnimals": "动物",
+    "catDecor": "花卉装饰",
+    "catEveryday": "生活实用",
+    "catPlay": "交通玩具",
+    "diffAll": "全部难度",
+    "stepsUnit": "步"
   },
   "ja": {
     "name": "日本語",
@@ -367,7 +394,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "すべての作品",
+    "catalogTitle": "作品一覧",
+    "catAll": "すべて",
+    "catAnimals": "動物",
+    "catDecor": "花・飾り",
+    "catEveryday": "実用",
+    "catPlay": "乗り物・遊び",
+    "diffAll": "すべて",
+    "stepsUnit": "工程"
   },
   "ko": {
     "name": "한국어",
@@ -459,7 +495,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "전체 작품",
+    "catalogTitle": "작품 목록",
+    "catAll": "전체",
+    "catAnimals": "동물",
+    "catDecor": "꽃·장식",
+    "catEveryday": "실용",
+    "catPlay": "탈것·놀이",
+    "diffAll": "전체 난이도",
+    "stepsUnit": "단계"
   },
   "es": {
     "name": "Español",
@@ -551,7 +596,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "Todos",
+    "catalogTitle": "Catálogo",
+    "catAll": "Todos",
+    "catAnimals": "Animales",
+    "catDecor": "Flores y decor",
+    "catEveryday": "Útiles",
+    "catPlay": "Juego",
+    "diffAll": "Todos",
+    "stepsUnit": "pasos"
   },
   "pt": {
     "name": "Português",
@@ -643,7 +697,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "Todos",
+    "catalogTitle": "Catálogo",
+    "catAll": "Todos",
+    "catAnimals": "Animais",
+    "catDecor": "Flores e decor",
+    "catEveryday": "Úteis",
+    "catPlay": "Brinquedos",
+    "diffAll": "Todos",
+    "stepsUnit": "passos"
   },
   "fr": {
     "name": "Français",
@@ -735,7 +798,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "Tous",
+    "catalogTitle": "Catalogue",
+    "catAll": "Tous",
+    "catAnimals": "Animaux",
+    "catDecor": "Fleurs & déco",
+    "catEveryday": "Pratique",
+    "catPlay": "Jeux",
+    "diffAll": "Tous",
+    "stepsUnit": "étapes"
   },
   "de": {
     "name": "Deutsch",
@@ -827,7 +899,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "Alle Modelle",
+    "catalogTitle": "Modellkatalog",
+    "catAll": "Alle",
+    "catAnimals": "Tiere",
+    "catDecor": "Blumen & Deko",
+    "catEveryday": "Alltag",
+    "catPlay": "Spiel & Fahrt",
+    "diffAll": "Alle",
+    "stepsUnit": "Schritte"
   },
   "it": {
     "name": "Italiano",
@@ -919,7 +1000,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "Tutti",
+    "catalogTitle": "Catalogo",
+    "catAll": "Tutti",
+    "catAnimals": "Animali",
+    "catDecor": "Fiori e decor",
+    "catEveryday": "Utili",
+    "catPlay": "Giochi",
+    "diffAll": "Tutti",
+    "stepsUnit": "passi"
   },
   "ru": {
     "name": "Русский",
@@ -1011,7 +1101,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "Все модели",
+    "catalogTitle": "Каталог моделей",
+    "catAll": "Все",
+    "catAnimals": "Животные",
+    "catDecor": "Цветы и декор",
+    "catEveryday": "Полезное",
+    "catPlay": "Игры",
+    "diffAll": "Все",
+    "stepsUnit": "шаг."
   },
   "tr": {
     "name": "Türkçe",
@@ -1103,7 +1202,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "Tüm modeller",
+    "catalogTitle": "Model kataloğu",
+    "catAll": "Tümü",
+    "catAnimals": "Hayvanlar",
+    "catDecor": "Çiçek ve dekor",
+    "catEveryday": "Günlük",
+    "catPlay": "Oyun",
+    "diffAll": "Tümü",
+    "stepsUnit": "adım"
   },
   "ar": {
     "name": "العربية",
@@ -1195,7 +1303,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "كل النماذج",
+    "catalogTitle": "دليل النماذج",
+    "catAll": "الكل",
+    "catAnimals": "حيوانات",
+    "catDecor": "زهور وزينة",
+    "catEveryday": "يومي",
+    "catPlay": "لعب",
+    "diffAll": "كل المستويات",
+    "stepsUnit": "خطوات"
   },
   "hi": {
     "name": "हिन्दी",
@@ -1287,7 +1404,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "सभी मॉडल",
+    "catalogTitle": "मॉडल सूची",
+    "catAll": "सभी",
+    "catAnimals": "जानवर",
+    "catDecor": "फूल और सजावट",
+    "catEveryday": "उपयोगी",
+    "catPlay": "खेल",
+    "diffAll": "सभी स्तर",
+    "stepsUnit": "चरण"
   },
   "bn": {
     "name": "বাংলা",
@@ -1379,7 +1505,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "সব মডেল",
+    "catalogTitle": "মডেল তালিকা",
+    "catAll": "সব",
+    "catAnimals": "প্রাণী",
+    "catDecor": "ফুল ও সাজসজ্জা",
+    "catEveryday": "ব্যবহারিক",
+    "catPlay": "খেলা",
+    "diffAll": "সব স্তর",
+    "stepsUnit": "ধাপ"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -1471,7 +1606,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "Semua model",
+    "catalogTitle": "Katalog model",
+    "catAll": "Semua",
+    "catAnimals": "Hewan",
+    "catDecor": "Bunga & dekor",
+    "catEveryday": "Praktis",
+    "catPlay": "Mainan",
+    "diffAll": "Semua",
+    "stepsUnit": "langkah"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -1563,7 +1707,16 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "Tất cả mẫu",
+    "catalogTitle": "Danh mục mẫu",
+    "catAll": "Tất cả",
+    "catAnimals": "Động vật",
+    "catDecor": "Hoa & trang trí",
+    "catEveryday": "Tiện ích",
+    "catPlay": "Đồ chơi",
+    "diffAll": "Tất cả",
+    "stepsUnit": "bước"
   },
   "th": {
     "name": "ไทย",
@@ -1655,10 +1808,18 @@ const messages = {
     "jsonInvalid": "Could not read that backup file.",
     "progressReset": "Progress cleared",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML."
+    "shortcutsDesc": "← / → step · Space auto-play · M / V toggle mountain or valley · R step 1 · Ctrl+S / ⌘S save offline HTML.",
+    "catalogBtn": "แบบทั้งหมด",
+    "catalogTitle": "รายการแบบพับ",
+    "catAll": "ทั้งหมด",
+    "catAnimals": "สัตว์",
+    "catDecor": "ดอกไม้และตกแต่ง",
+    "catEveryday": "ของใช้",
+    "catPlay": "ของเล่น",
+    "diffAll": "ทุกระดับ",
+    "stepsUnit": "ขั้น"
   }
 };
-
 function matchLanguage(tag) {
   if (!tag) return;
   const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
