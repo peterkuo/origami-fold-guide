@@ -920,6 +920,13 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.78rem; }
 .swatch-bar { gap: 2px; flex-wrap: wrap; }
 .swatch-btn { position: relative; margin: 8px; }
 .swatch-btn::after { content: ''; position: absolute; inset: calc(50% - 22px); }
+
+/* Give long translated model names the full row on narrow screens. */
+@media (max-width: 540px) {
+  .model-bar { flex-wrap: wrap; }
+  .model-strip { flex: 1 1 100%; width: 100%; }
+  .model-chip { max-width: calc(100vw - 52px); white-space: normal; overflow-wrap: anywhere; }
+}
 </style>
 </head>
 <body>
@@ -1161,7 +1168,7 @@ SOFTWARE.</pre></details>
   </dialog>
   <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v004';
+const RELEASE = 'v005';
 </script>
 <script>
 'use strict';
