@@ -15,3 +15,6 @@
 - **地區分類**：**(C) 可泛化全球工具**（無硬地區法規限制，不加 `data-region` 標記）。
 - **本機儲存鍵**：`origami-fold-guide.language`、`origami-fold-guide.state`（嚴格僅用 `getItem` / `setItem` / `removeItem` 以相容 `tools/history.mjs` 歷史封存隔離）。
 - **統計端點**：僅在 `https://peterkuo.github.io/origami-fold-guide/` 連線可見時對 `https://taione.goatcounter.com/count` 送出固定路徑 `/origami-fold-guide/`，排除任何查詢參數（包含 `?model=&step=&lang=`）、本機預覽與離線 HTML。
+
+
+維護「摺紙圖解與步驟」前、送驗與交付前，先讀 [知識庫第一層](docs/KNOWLEDGE.md) 的 `keep-origami-fold-guide` 及原決議。依 [驗收索引](tools/test-profile.json) 與前版獨立封存比對。缺件、衝突或改變真人取捨時，暫停相關自動改寫及放行，保留原始證據。 執行 `node --test tests/constitution.test.mjs`。指紋異動須核對前一份獨立封存與取代授權，不得為使測試通過而重建。

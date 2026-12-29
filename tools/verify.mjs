@@ -384,3 +384,5 @@ test('no duplicate ids in index.html and valid origami models & crease patterns'
   }
   assert.deepEqual(catCounts, { animals: 6, decor: 6, everyday: 6, play: 6 });
 });
+
+import '../tests/constitution.test.mjs';

@@ -1,5 +1,10 @@
 # 專案交接（origami-fold-guide）
 
+## v005 · 摺紙圖解與步驟（定案追溯）
+
+只補定案依據與驗收索引，未變更產品。見 [知識庫第一層](KNOWLEDGE.md) 的 `keep-origami-fold-guide` 與 [驗收範圍](../tools/test-profile.json)。相關修改先對照原例、邊界和恢復步驟。裝置能力另驗，索引不代表實機通過。
+
+
 > **狀態：`v002 · Beta` 已完成 24 款精選作品與目錄介面升級、通過全套驗證並推送 GitHub Pages**
 
 ## 目標與使用情境
