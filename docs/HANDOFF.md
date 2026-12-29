@@ -88,3 +88,7 @@ node tools/stability-smoke.mjs origami-fold-guide
 - **公關佇列**：已透過 `publish-app.mjs origami-fold-guide --sync --queue` 投遞至 `webApps` 待合批收錄。
 
 - 2026-12-27 (v003): 依 R105/R154 補齊 `[hidden] { display: none !important; }` / `#toast:not(:popover-open):not(.show)` 防護，`stability-lint` 0 錯誤與 `stability-smoke` 8/8 通過。
+
+## v004 回歸檢查
+
+取消分享後停止，不寫入剪貼簿。驗證成功、取消、拒絕和不支援分支。網頁與離線版都須可操作。

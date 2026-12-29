@@ -2,7 +2,6 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { extname } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { isAllowedPreviewFile } from './preview.mjs';
 
 const types = {
@@ -40,6 +39,49 @@ async function checkRemoteUrl(baseUrl) {
     process.exit(1);
   }
   console.log(`PASS pages-smoke: ${target} (${expected || 'ok'}, index/version/offline 200)`);
+}
+
+// R242: exercise share without opening an OS sheet or touching the real clipboard.
+async function isolateShare(page,branch,mode='success',captureClipboard=false){
+  let last='load';
+  const mark=action=>{last=action};
+  page.on('crash',()=>console.error('FAIL crash',branch,mode,'last action:',last));
+  await page.addInitScript(({mode,captureClipboard})=>{
+    const calls={share:[],copies:[]};
+    Object.defineProperty(window,'__shareProbe',{value:calls});
+    Object.defineProperty(navigator,'share',{value:mode==='unsupported'?undefined:async payload=>{
+      calls.share.push({title:payload.title,text:payload.text,url:payload.url,
+        files:Array.from(payload.files||[],f=>({name:f.name,type:f.type,size:f.size}))});
+      if(mode==='cancel')throw new DOMException('User cancelled','AbortError');
+      if(mode==='reject')throw new DOMException('Unavailable','NotAllowedError');
+    }});
+    if(captureClipboard)Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{calls.copies.push(text)}}});
+  },{mode,captureClipboard});
+  return mark;
+}
+
+async function checkShare(browser, url, branch) {
+  for (const mode of ['success', 'cancel', 'reject', 'unsupported']) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    try {
+      const mark = await isolateShare(page, branch, mode, true);
+      await page.goto(url, { waitUntil: 'load' });
+      mark('#shareBtn');
+      await page.locator('#shareBtn').click({ timeout: 4000 });
+      const { share, copies } = await page.evaluate(() => window.__shareProbe);
+      const fallback = mode === 'reject' || mode === 'unsupported';
+      if (share.length !== Number(mode !== 'unsupported') || copies.length !== Number(fallback))
+        throw Error(branch + ' unexpected share/copy calls in ' + mode);
+      const payload = share[0];
+      if (payload && (!payload.title?.trim() || payload.text != null || payload.files.length))
+        throw Error(branch + ' invalid share metadata in ' + mode);
+      const link = payload?.url || copies[0].split(/\s+/).at(-1);
+      const actual = new URL(link), source = new URL(url);
+      if (actual.protocol !== source.protocol || actual.host !== source.host || actual.pathname !== source.pathname ||
+          (branch === 'offline' ? actual.href !== source.href : !actual.searchParams.has('model') || !actual.searchParams.has('step')) ||
+          (fallback && !copies[0].includes(link))) throw Error(branch + ' invalid share URL in ' + mode);
+    } finally { await page.close(); }
+  }
 }
 
 async function attachListenerTracker(page) {
@@ -107,6 +149,10 @@ async function checkVisibilityAndReachability(page, failures, vpName) {
 
       // Minimum touch target check on mobile for buttons
       if (isMobile && el.tagName === 'BUTTON' && (rect.width < 36 || rect.height < 36)) {
+        // Accept compact visuals only when the 44px target belongs to this control.
+        const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+        const reaches = (dx, dy) => el.contains(document.elementFromPoint(x + dx, y + dy));
+        if (reaches(0, 0) && [-21.5, 21.5].every(d => reaches(d, 0) && reaches(0, d))) continue;
         out.push(`TINY CONTROL ${label}: ${Math.round(rect.width)}x${Math.round(rect.height)}px (< 36px on mobile)`);
       }
     }
@@ -141,6 +187,7 @@ async function checkVisibleButtonsLiveness(page, failures, label = 'liveness') {
         (window.__smokeWired && window.__smokeWired.has(el))
       )
     }));
+    page.__markAction(info.id || info.text);
     const before = await page.evaluate(() => ({
       htmlLen: document.body.innerHTML.length,
       text: document.body.innerText,
@@ -247,6 +294,8 @@ async function runBrowserSmoke() {
   try {
     for (const vp of viewports) {
       const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+      const mark = await isolateShare(page, vp.name, 'success', true);
+      page.__markAction = mark;
       await attachListenerTracker(page);
       page.on('console', msg => { if (msg.type() === 'error') failures.push(`[${vp.name}] console.error: ${msg.text()}`); });
       page.on('pageerror', err => failures.push(`[${vp.name}] pageerror: ${err.message}`));
@@ -265,14 +314,19 @@ async function runBrowserSmoke() {
     }
 
     const offlinePath = new URL('../offline.html', import.meta.url);
-    if (existsSync(offlinePath)) {
+    if (!existsSync(offlinePath)) failures.push('[offline] missing offline.html');
+    else {
       const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
       await attachListenerTracker(page);
       page.on('console', msg => { if (msg.type() === 'error') failures.push(`[offline] console.error: ${msg.text()}`); });
       page.on('pageerror', err => failures.push(`[offline] pageerror: ${err.message}`));
-      await page.goto(pathToFileURL(offlinePath).href, { waitUntil: 'load' });
+      page.__markAction = await isolateShare(page, 'offline', 'success', true);
+      await page.goto(offlinePath.href, { waitUntil: 'load' });
+      if (page.url() !== offlinePath.href) failures.push('[offline] unexpected document URL');
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       if (overflow) failures.push('[offline] horizontal overflow detected');
+      await checkShare(browser, url, 'desktop');
+      await checkShare(browser, offlinePath.href, 'offline');
       await checkVisibleButtonsLiveness(page, failures, 'offline-liveness');
       await page.close();
       checkedOffline = true;

@@ -854,7 +854,7 @@ async function shareCurrentLink() {
     try {
       await navigator.share({ title, url: shareUrl });
       return;
-    } catch {}
+    } catch (err) { if (err?.name === 'AbortError') return; }
   }
   try {
     await navigator.clipboard.writeText(shareUrl);

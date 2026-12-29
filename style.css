@@ -902,3 +902,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.78rem; }
     scroll-behavior: auto !important;
   }
 }
+
+.swatch-bar { gap: 2px; flex-wrap: wrap; }
+.swatch-btn { position: relative; margin: 8px; }
+.swatch-btn::after { content: ''; position: absolute; inset: calc(50% - 22px); }
